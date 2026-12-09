@@ -16,5 +16,6 @@ public sealed class GuildCommandRegistrar(
 
         await guild.CreateApplicationCommandAsync(SetSourceVoiceChannelCommandBuilder.Build());
         await guild.CreateApplicationCommandAsync(SetAutoLobbySettingsCommandBuild.Build());
+        await guild.CreateApplicationCommandAsync(PublishAnchorMessagesCommandBuilder.Build());
     }
 }

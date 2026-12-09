@@ -28,7 +28,6 @@ public class DiscordEventBinder(
         discordSocketClient.GuildAvailable -= guildAvailabeHandler.HandleAsync;
         discordSocketClient.UserVoiceStateUpdated -= userVoiceStateUpdatedHandler.HandleAsync;
         discordSocketClient.SlashCommandExecuted -= slashCommandExecutedHandler.HandleAsync;
-
     }
 
     private Task OnLog(LogMessage logMessage)
@@ -98,5 +97,4 @@ public class DiscordEventBinder(
 
         return Task.CompletedTask;
     }
-
 }

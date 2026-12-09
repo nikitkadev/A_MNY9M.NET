@@ -26,12 +26,12 @@ public static class DatabaseServiceCollectionExtensions
         IServiceCollection services,
         IConfiguration configuration)
     {
-        services.AddOptions<DatabaseOption>()
-            .Bind(configuration.GetSection(DatabaseOption.SectionName))
-            .Validate(
-                options => !string.IsNullOrWhiteSpace(options.LocalConnectionString),
-                "Не задана строка подключения к базе.")
-            .ValidateOnStart();
+        // services.AddOptions<DatabaseOption>()
+        //     .Bind(configuration.GetSection(DatabaseOption.SectionName))
+        //     .Validate(
+        //         options => !string.IsNullOrWhiteSpace(options.LocalConnectionString),
+        //         "Не задана строка подключения к базе.")
+        //     .ValidateOnStart();
     }
 
     private static void RegisterDbContext(

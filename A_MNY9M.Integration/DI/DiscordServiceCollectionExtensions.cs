@@ -1,4 +1,10 @@
-﻿using A_MNY9M.Application;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+using Discord;
+using Discord.WebSocket;
+
+using A_MNY9M.Application;
 using A_MNY9M.Integration.Discord.Commands;
 using A_MNY9M.Integration.Discord.Commands.Handlers;
 using A_MNY9M.Integration.Discord.Content.Models;
@@ -6,11 +12,6 @@ using A_MNY9M.Integration.Discord.Events.Binder;
 using A_MNY9M.Integration.Discord.Events.Handlers;
 using A_MNY9M.Integration.Hosting;
 using A_MNY9M.Integration.Services;
-using Discord;
-using Discord.WebSocket;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using System.Reflection.Metadata;
 
 
 namespace A_MNY9M.Integration.DI;
