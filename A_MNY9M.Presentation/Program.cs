@@ -29,7 +29,7 @@ public class Program
         builder.Configuration.AddAmnyamDiscordConfiguration();
         builder.Services.AddAmnyamDiscordServices(builder.Configuration);
         builder.Services.AddAmnyamDatabaseServices(builder.Configuration);
-       
+
 
         await builder.Build().RunAsync();
     }
