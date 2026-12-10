@@ -42,7 +42,7 @@ public static class DiscordServiceCollectionExtensions
         IServiceCollection services)
     {
         services.AddHostedService<DiscordHostingService>();
-
+        services.AddSingleton<AnchorMessageResolver>();
         services.AddSingleton(
             _ => new DiscordSocketClient(
                 new DiscordSocketConfig()
