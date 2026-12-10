@@ -2,9 +2,11 @@
 
 using Discord.WebSocket;
 
-using A_MNY9M.Integration.Constants;
-using A_MNY9M.Integration.Models.Params;
 using A_MNY9M.Infrastructure.Models.Dtos;
+
+using A_MNY9M.Integration.Constants;
+using A_MNY9M.Integration.Common.Enums;
+using A_MNY9M.Integration.Models.Params;
 using A_MNY9M.Integration.Discord.Commands.Handlers;
 
 namespace A_MNY9M.Integration.Discord.Events.Handlers;
@@ -12,7 +14,8 @@ namespace A_MNY9M.Integration.Discord.Events.Handlers;
 public sealed class SlashCommandExecutedHandler(
     ILogger<SlashCommandExecutedHandler> logger,
     SetSourceVoiceChannelCommandHandler setSourceVoiceChannelCommandHandler,
-    SetAutoLobbySettingsCommandHandler setAutoLobbySettingsCommandHandler)
+    SetAutoLobbySettingsCommandHandler setAutoLobbySettingsCommandHandler,
+    PublishAnchorMessagesCommandHandler publishAnchorMessagesCommandHandler)
 {
     public async Task HandleAsync(SocketSlashCommand command)
     {
@@ -37,7 +40,7 @@ public sealed class SlashCommandExecutedHandler(
                             return;
                         }
 
-                        var result = await setSourceVoiceChannelCommandHandler.HandleAsync(
+                        var setSourceChannelResult = await setSourceVoiceChannelCommandHandler.HandleAsync(
                             new SetSourceVoiceChannelParams(
                                 DiscordId: channel.Id,
                                 Name: channel.Name,
@@ -45,7 +48,7 @@ public sealed class SlashCommandExecutedHandler(
                                 InitiatorDiscordId: command.User.Id));
 
                         await command.FollowupAsync(
-                            result.ClientMessage,
+                            setSourceChannelResult.ClientMessage,
                             ephemeral: true);
 
                         break;
@@ -79,7 +82,7 @@ public sealed class SlashCommandExecutedHandler(
                                 x => x.Name == DiscordCommandOptionNames.Region)
                             ?.Value as string;
 
-                        var result = await setAutoLobbySettingsCommandHandler.HandleAsync(
+                        var setAutoLobbyResuslt = await setAutoLobbySettingsCommandHandler.HandleAsync(
                             command.User.Id,
                             command.User.Mention,
                             new AutoVoiceChannelSettingsDto(
@@ -88,12 +91,44 @@ public sealed class SlashCommandExecutedHandler(
                                 Region: region));
 
                         await command.FollowupAsync(
-                            result.ClientMessage,
+                            setAutoLobbyResuslt.ClientMessage,
                             ephemeral: true);
 
                         break;
                     }
 
+                case DiscordCommandNames.PublishAnchorMessages:
+
+                    var messageTypeOption = command.Data.Options
+                        .FirstOrDefault(
+                            x => x.Name == DiscordCommandOptionNames.AnchorMessageTypes)?.Value;
+
+                    var textChannelOption = command.Data.Options
+                        .FirstOrDefault(
+                            x => x.Name == DiscordCommandOptionNames.TargetChannel)?.Value;
+
+                    if (messageTypeOption is null)
+                    {
+                        await command.RespondAsync("Пук");
+                        break;
+                    }
+
+                    if (textChannelOption is not SocketTextChannel targetChannel)
+                    {
+                        await command.RespondAsync("Пук");
+                        break;
+                    }
+
+                    var messageType = (AnchorMessageType)(long)messageTypeOption;
+
+                    var result = await publishAnchorMessagesCommandHandler.HandleAsync(
+                        messageType, 
+                        targetChannel);
+
+                    await command.FollowupAsync(result.ClientMessage);
+
+                    break;
+                    
                 default:
                     {
                         await command.FollowupAsync(

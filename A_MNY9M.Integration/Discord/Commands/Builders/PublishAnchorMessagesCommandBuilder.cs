@@ -1,7 +1,7 @@
 using Discord;
 
-using A_MNY9M.Core.Common.Enums;
 using A_MNY9M.Integration.Constants;
+using A_MNY9M.Integration.Common.Enums;
 
 namespace A_MNY9M.Integration.Discord.Commands.Builders;
 
